@@ -46,15 +46,33 @@ function selectedEmployee() {
   return employees.find((employee) => employee.id === selectedEmployeeId);
 }
 
-function calculate(employee) {
-  const hra = employee.basic * Number(settings.hra) / 100;
-  const allowance = employee.basic * Number(settings.allowance) / 100;
-  const gross = employee.basic + hra + allowance;
-  const pf = employee.basic * Number(settings.pf) / 100;
-  const professionalTax = Number(settings.professionalTax);
-  const tax = gross * Number(settings.taxRate) / 100;
+
+function calculate(employee, payrollSettings = settings) {
+  const basicPay = Number(employee.basic);
+
+  const hra = basicPay * Number(payrollSettings.hra) / 100;
+  const allowance = basicPay * Number(payrollSettings.allowance) / 100;
+
+  const gross = basicPay + hra + allowance;
+
+  const pf = basicPay * Number(payrollSettings.pf) / 100;
+  const professionalTax = Number(payrollSettings.professionalTax);
+  const tax = gross * Number(payrollSettings.taxRate) / 100;
+
   const deductions = pf + professionalTax + tax;
-  return { hra, allowance, gross, pf, professionalTax, tax, deductions, net: gross - deductions };
+
+  const net = gross - deductions;
+
+  return {
+    hra,
+    allowance,
+    gross,
+    pf,
+    professionalTax,
+    tax,
+    deductions,
+    net
+  };
 }
 
 function renderEmployees() {
