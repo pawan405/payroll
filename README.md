@@ -6,7 +6,7 @@ The HR Payroll & Compliance Simulator is a beginner-friendly website that explai
 
 The project is made with HTML, CSS, JavaScript, and Bootstrap. The JavaScript runs in the browser, and employee records and settings are saved in that browser's local storage.
 
-## Team contribution: what each member did and how
+## Team contribution:- what each member did and how ?
 
 ### 1. Manisha Sharma — Frontend Developer (HTML/CSS)
 
