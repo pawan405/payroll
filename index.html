@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR Payroll &amp; Compliance Simulator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container app-width d-flex justify-content-between align-items-center py-3">
+      <a class="brand d-flex gap-2 align-items-center text-decoration-none" href="#">
+        <span class="brand-mark">HR</span><span><strong>Payroll Clarity</strong><small class="d-block">HR Payroll &amp; Compliance Simulator</small></span>
+      </a>
+      <span class="demo-tag"><span></span> Learning demo</span>
+    </div>
+  </header>
+
+  <main class="container app-width py-4 py-lg-5">
+    <section class="intro d-flex justify-content-between align-items-end gap-4 mb-4">
+      <div><p class="eyebrow mb-2">PAYROLL, MADE CLEAR</p><h1>Build and understand a payslip</h1><p class="muted mb-0">Add employees, change the example rules, and see the salary breakdown update instantly.</p></div>
+      <aside class="notice"><strong>Learning project</strong><br>All rates and tax modes are examples, not real payroll or tax advice.</aside>
+    </section>
+
+    <div class="row g-4">
+      <aside class="col-lg-4" id="employeeSidebar">
+        <section class="panel mb-4">
+          <div class="panel-head"><div><p class="eyebrow mb-1">EMPLOYEES</p><h2 class="h5 mb-0">Your sample team</h2></div><button class="btn btn-sm btn-outline-primary" id="addEmployeeButton" type="button">+ Add</button></div>
+          <div id="employeeList" class="employee-list mt-3" aria-label="Employee list"></div>
+          <div class="employee-actions mt-3"><button class="btn btn-sm btn-light" id="editEmployeeButton" type="button">Edit selected</button><button class="btn btn-sm btn-light text-danger" id="deleteEmployeeButton" type="button">Delete</button></div>
+        </section>
+
+        <section class="panel employee-form-panel mb-4" id="employeeFormPanel">
+          <div class="panel-head"><div><p class="eyebrow mb-1">EMPLOYEE DETAILS</p><h2 class="h5 mb-0" id="employeeFormTitle">Add employee</h2></div></div>
+          <form id="employeeForm" class="mt-3">
+            <label class="form-label" for="employeeName">Full name</label><input class="form-control mb-3" id="employeeName" name="employeeName" maxlength="50" required placeholder="e.g. Neha Sharma">
+            <label class="form-label" for="employeeRole">Job title</label><input class="form-control mb-3" id="employeeRole" name="employeeRole" maxlength="50" required placeholder="e.g. HR Assistant">
+            <label class="form-label" for="employeeBasic">Monthly basic pay (₹)</label><input class="form-control mb-3" id="employeeBasic" name="employeeBasic" type="number" min="1" max="100000000" step="1" required placeholder="e.g. 35000">
+            <div class="d-flex gap-2"><button class="btn btn-primary flex-grow-1" id="saveEmployeeButton" type="submit">Save employee</button><button class="btn btn-light" id="cancelEditButton" type="button" hidden>Cancel</button></div>
+            <p class="form-text mb-0 mt-2">The browser checks that the name, role, and a positive salary are entered.</p>
+          </form>
+        </section>
+
+        <section class="panel" id="settingsPanel">
+          <div class="panel-head"><div><p class="eyebrow mb-1">PAYROLL SETTINGS</p><h2 class="h5 mb-0">Adjust example rules</h2></div></div>
+          <form id="settingsForm" class="mt-3">
+            <div class="row g-2">
+              <div class="col-6"><label class="form-label" for="hraRate">HRA (% of basic)</label><input class="form-control" id="hraRate" type="number" min="0" max="100" step="1" required></div>
+              <div class="col-6"><label class="form-label" for="allowanceRate">Special allowance (%)</label><input class="form-control" id="allowanceRate" type="number" min="0" max="100" step="1" required></div>
+              <div class="col-6"><label class="form-label" for="pfRate">PF (% of basic)</label><input class="form-control" id="pfRate" type="number" min="0" max="100" step="1" required></div>
+              <div class="col-6"><label class="form-label" for="professionalTax">Professional tax (₹)</label><input class="form-control" id="professionalTax" type="number" min="0" max="1000000" step="1" required></div>
+            </div>
+            <label class="form-label mt-3" for="taxMode">Illustrative tax mode</label>
+            <select class="form-select" id="taxMode"><option value="5">Demo estimate A — 5% of gross</option><option value="3">Demo estimate B — 3% of gross</option></select>
+            <p class="form-text mt-2 mb-0">Changing a setting updates the selected payslip immediately and saves it in this browser.</p>
+          </form>
+        </section>
+      </aside>
+
+      <section class="col-lg-8" aria-labelledby="payslipTitle">
+        <div class="panel payslip-panel" id="payslipPanel">
+          <div class="payslip-heading d-flex justify-content-between align-items-start gap-3">
+            <div><p class="eyebrow mb-1">ITEMIZED PAYSLIP</p><h2 id="payslipTitle" class="h4 mb-1">Select an employee</h2><p id="payslipSubtitle" class="muted small mb-0">Monthly salary breakdown</p></div>
+            <button class="btn btn-outline-primary print-button" id="printButton" type="button">Print / Save PDF</button>
+          </div>
+          <div class="totals-grid mt-4">
+            <div class="total-card"><span>Gross Pay</span><strong id="grossPay">₹0</strong><small>Basic + allowances</small></div>
+            <div class="total-card net-card"><span>Estimated Net Pay</span><strong id="netPay">₹0</strong><small>Gross pay − deductions</small></div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6"><section class="breakdown-box"><h3><span class="dot earning-dot"></span>Earnings</h3><div class="pay-line"><span>Basic Pay</span><strong id="basicPay">₹0</strong></div><div class="pay-line"><span>House Rent Allowance (HRA)</span><strong id="hraPay">₹0</strong></div><div class="pay-line"><span>Special Allowance</span><strong id="allowancePay">₹0</strong></div><div class="pay-line total-line"><span>Total Earnings / Gross</span><strong id="totalEarnings">₹0</strong></div></section></div>
+            <div class="col-md-6"><section class="breakdown-box"><h3><span class="dot deduction-dot"></span>Deductions</h3><div class="pay-line"><span>Provident Fund (PF)</span><strong id="pfPay">₹0</strong></div><div class="pay-line"><span>Professional Tax</span><strong id="ptPay">₹0</strong></div><div class="pay-line"><span>Estimated Income Tax</span><strong id="taxPay">₹0</strong></div><div class="pay-line total-line"><span>Total Deductions</span><strong id="totalDeductions">₹0</strong></div></section></div>
+          </div>
+          <section class="visual-box mt-3"><div class="d-flex justify-content-between gap-2 mb-2"><div><h3 class="h6 mb-1">Gross pay breakdown</h3><p class="muted small mb-0">Estimated take-home compared with deductions</p></div><strong id="barLabel" class="bar-label">0% take-home</strong></div><div class="progress pay-progress" role="img" aria-label="Estimated take-home and deductions as a share of gross pay"><div class="progress-bar net-bar" id="netBar"></div><div class="progress-bar deduction-bar" id="deductionBar"></div></div><div class="legend mt-2"><span><i></i>Estimated take-home</span><span><i></i>Deductions</span></div></section>
+          <div class="calculation-note mt-3"><strong>How it was calculated</strong><p class="mb-0" id="calculationNote">Select an employee to view the calculation.</p></div>
+          <p class="print-only print-disclaimer">Illustrative training example only. Not a real payroll statement or tax calculation.</p>
+          <div class="status-message mt-3" id="statusMessage" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+    <footer class="page-footer text-center muted small pt-4">HR Payroll &amp; Compliance Simulator · Team 04 · GLA University</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
+
