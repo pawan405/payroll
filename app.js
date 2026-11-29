@@ -6,6 +6,7 @@ const starterEmployees = [
 ];
 const starterSettings = { hra: 40, allowance: 20, pf: 12, professionalTax: 200, taxRate: 5 };
 
+
 function readSaved(key, fallback) {
   try {
     const value = localStorage.getItem(key);
